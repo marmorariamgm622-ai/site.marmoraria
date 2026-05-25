@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="favicon-16x16.png" type="image/x-icon">
+
+<title>MGM Mármores e Granitos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#080808;
+color:#fff;
+overflow-x:hidden;
+}
+
+.container{
+width:92%;
+max-width:1400px;
+margin:auto;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:999;
+/* Animação de entrada do Menu */
+animation: slideDown 1s ease forwards;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 0;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img {
+width:55px;
+height:55px;
+border-radius:12px;
+object-fit:cover;
+border: 1px solid rgba(255,255,255,0.2);
+}
+
+.logo h1{
+font-size:20px;
+font-weight:700;
+}
+
+.menu{
+display:flex;
+align-items:center;
+gap:22px;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:.3s;
+}
+
+.menu a:hover{
+color:#0f2dff;
+}
+
+.btn-menu{
+background:#0f2dff;
+padding:10px 20px;
+border-radius:30px;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
+}
+
+.video-bg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+background: #111 url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+background-size: cover;
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(
+90deg,
+rgba(0,0,0,.88),
+rgba(0,0,0,.45)
+);
+z-index:-1;
+}
+
+.hero-content{
+max-width:750px;
+}
+
+.hero h2{
+font-size:85px;
+line-height:1;
+margin-bottom:25px;
+font-weight:800;
+/* Animação Hero */
+opacity: 0;
+animation: fadeInUp 1s cubic-bezier(0.215, 0.610, 0.355, 1) 0.3s forwards;
+}
+
+.hero span{
+color:#0f2dff;
+}
+
+.hero p{
+font-size:22px;
+color:#ccc;
+margin-bottom:35px;
+/* Animação Hero */
+opacity: 0;
+animation: fadeInUp 1s cubic-bezier(0.215, 0.610, 0.355, 1) 0.6s forwards;
+}
+
+.hero-buttons{
+display:flex;
+gap:15px;
+/* Animação Hero */
+opacity: 0;
+animation: fadeInUp 1s cubic-bezier(0.215, 0.610, 0.355, 1) 0.9s forwards;
+}
+
+.hero-buttons a{
+padding:15px 35px;
+border-radius:12px;
+text-decoration:none;
+font-weight:600;
+transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.hero-buttons a:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 20px rgba(15, 45, 255, 0.3);
+}
+
+.btn-primary{
+background:#0f2dff;
+color:white;
+}
+
+.btn-secondary{
+border:2px solid white;
+color:white;
+}
+
+section{
+padding:100px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:50px;
+font-weight:800;
+}
+
+.section-title span{
+color:#0f2dff;
+}
+
+.stones-grid,
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.stone-card,
+.project-card{
+background:#121212;
+border-radius:22px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.05);
+transition: transform .4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow .4s, border-color .4s;
+position: relative;
+}
+
+/* Efeito de brilho "reflexo do mármore" ao passar o mouse */
+.stone-card::after,
+.project-card::after {
+content: '';
+position: absolute;
+top: 0;
+left: -150%;
+width: 50%;
+height: 100%;
+background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.13) 50%, rgba(255,255,255,0) 100%);
+transform: skewX(-25deg);
+transition: 0.75s;
+pointer-events: none;
+}
+
+.stone-card:hover::after,
+.project-card:hover::after {
+left: 150%;
+}
+
+.stone-card:hover,
+.project-card:hover{
+transform:translateY(-10px);
+border-color: rgba(15, 45, 255, 0.4);
+box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(15, 45, 255, 0.1);
+}
+
+.stone-card img,
+.project-card img{
+width:100%;
+height:260px;
+object-fit:cover;
+transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.stone-card:hover img,
+.project-card:hover img {
+transform: scale(1.05);
+}
+
+.stone-info,
+.project-overlay{
+padding:20px;
+}
+
+.btn-card{
+display:inline-block;
+background:#0f2dff;
+color:white;
+padding:10px 20px;
+border-radius:30px;
+text-decoration:none;
+margin-top:15px;
+transition: background 0.3s, transform 0.3s;
+}
+
+.btn-card:hover {
+background: #001ed4;
+transform: scale(1.03);
+}
+
+.address{
+background:linear-gradient(135deg,#0f2dff,#081db5);
+text-align:center;
+padding:80px 20px;
+}
+
+.contact-box{
+background:#121212;
+padding:60px;
+border-radius:25px;
+text-align:center;
+}
+
+.contact-box a{
+display:inline-block;
+background:#25d366;
+padding:15px 35px;
+border-radius:50px;
+color:white;
+text-decoration:none;
+font-weight:700;
+margin-top:20px;
+transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-box a:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+}
+
+footer{
+background:#050505;
+padding:40px;
+text-align:center;
+color:#aaa;
+}
+
+.whatsapp-float{
+position:fixed;
+right:25px;
+bottom:25px;
+width:65px;
+height:65px;
+background:#25d366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+color:white;
+text-decoration:none;
+z-index:9999;
+box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+animation: pulseBtn 2s infinite;
+transition: transform 0.3s;
+}
+
+.whatsapp-float:hover {
+transform: scale(1.1);
+}
+
+/* ==========================================================================
+   ESTILOS DE ANIMAÇÃO DA ROLAGEM (Scroll Animation)
+   ========================================================================== */
+.scroll-animate {
+opacity: 0;
+transform: translateY(40px);
+transition: opacity 0.8s cubic-bezier(0.215, 0.610, 0.355, 1), transform 0.8s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.scroll-animate.animated {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Atrasos em cascata para Grids (Stagger efeito) */
+.animated-grid > * {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.6s cubic-bezier(0.215, 0.610, 0.355, 1), transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.animated-grid.animated > * {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Gerando pequenos delays para os cards surgirem um atrás do outro */
+.animated-grid.animated > *:nth-child(1) { transition-delay: 0.05s; }
+.animated-grid.animated > *:nth-child(2) { transition-delay: 0.1s; }
+.animated-grid.animated > *:nth-child(3) { transition-delay: 0.15s; }
+.animated-grid.animated > *:nth-child(4) { transition-delay: 0.2s; }
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+@keyframes slideDown {
+from { transform: translateY(-100%); }
+to { transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes pulseBtn {
+0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@media(max-width:768px){
+.hero h2{
+font-size:48px;
+}
+.navbar{
+flex-direction:column;
+gap:10px;
+}
+.menu{
+flex-wrap:wrap;
+justify-content:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+<div class="logo">
+<!-- Imagem corporativa genérica elegante de logo para o topo -->
+<img src="PHOTO-2026-03-04-17-09-50.jpg" alt="MGM Logo">
+<h1>MGM Mármores</h1>
+</div>
+<nav class="menu">
+<a href="#inicio">Início</a>
+<a href="#pedras">Pedras</a>
+<a href="#projetos">Projetos</a>
+<a href="https://wa.me/5585996832015" target="_blank" class="btn-menu">WhatsApp</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<video autoplay muted loop playsinline class="video-bg">
+<source src="d23abdf881794680a81b5459ff053e83.mov" type="video/mp4">
+</video>
+<div class="overlay"></div>
+<div class="container">
+<div class="hero-content">
+<h2>Transformando <span>Pedras</span> em Obras de Arte</h2>
+<p>Especialistas em mármores, granitos e quartzos para cozinhas, banheiros, escadas, fachadas e áreas gourmet.</p>
+<div class="hero-buttons">
+<a href="#pedras" class="btn-primary">Ver Pedras</a>
+<a href="#projetos" class="btn-secondary">Projetos</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pedras">
+<div class="container">
+<div class="section-title scroll-animate">
+<h2>Nossas <span>Pedras</span></h2>
+</div>
+<div class="stones-grid animated-grid">
+
+<div class="stone-card">
+<img src="preto sao gabriel.jpg" alt="Preto São Gabriel">
+<div class="stone-info">
+<h3>Preto São Gabriel</h3>
+<p>Granito resistente e elegante para cozinhas, escadas e áreas gourmet.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Preto São Gabriel" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="perla santana.jpg" alt="Preto Absoluto">
+<div class="stone-info">
+<h3>Perla santana</h3>
+<p>Acabamento premium com brilho intenso e visual sofisticado puro.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Preto Absoluto" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="calacata.jpg" alt="Marmore calacata">
+<div class="stone-info">
+<h3>Marmore calacata</h3>
+<p>Ideal para cubas esculpidas e ambientes modernos e luxuosos.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Branco Prime" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=600&q=80" alt="Branco Siena">
+<div class="stone-info">
+<h3>Branco Siena</h3>
+<p>Elegância clássica e leveza com pontuados claros para cozinhas e banheiros.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Branco Siena" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=600&q=80" alt="Via Láctea">
+<div class="stone-info">
+<h3>Via Láctea</h3>
+<p>Granito escuro ornamental com veios brancos marcantes e exclusivos.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Via Láctea" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=600&q=80" alt="Verde Ubatuba">
+<div class="stone-info">
+<h3>Verde Ubatuba</h3>
+<p>Clássico escuro texturizado conhecido mundialmente pela durabilidade.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Verde Ubatuba" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1527359443443-84a48abc7dfd?auto=format&fit=crop&w=600&q=80" alt="Quartzo Branco">
+<div class="stone-info">
+<h3>Quartzo Branco</h3>
+<p>Superfície sintética perfeita para projetos minimalistas e higiênicos.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Quartzo Branco" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1635107510862-538869142f14?auto=format&fit=crop&w=600&q=80" alt="Quartzo Calacata">
+<div class="stone-info">
+<h3>Quartzo Calacata</h3>
+<p>Luxo tecnológico inspirado com perfeição nos raros mármores italianos.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Quartzo Calacata" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Branco Carrara">
+<div class="stone-info">
+<h3>Branco Carrara</h3>
+<p>Mármore de elegância histórica atemporal para ambientes sofisticados.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Branco Carrara" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=600&q=80" alt="Crema Marfil">
+<div class="stone-info">
+<h3>Crema Marfil</h3>
+<p>Mármore refinado em tons bege-creme aconchegantes para projetos internos.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Crema Marfil" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80" alt="Marrom Imperador">
+<div class="stone-info">
+<h3>Marrom Imperador</h3>
+<p>Visual forte, marcante com veios dourados e acabamento de alto padrão.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Marrom Imperador" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="stone-card">
+<img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=600&q=80" alt="Ônix Translúcido">
+<div class="stone-info">
+<h3>Ônix Translúcido</h3>
+<p>Material exótico retroiluminável exclusivo para nichos e recepções de luxo.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse no Ônix Translúcido" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="projects" id="projetos">
+<div class="container">
+<div class="section-title scroll-animate">
+<h2>Nossos <span>Projetos</span></h2>
+<p style="color:#bdbdbd;margin-top:15px;">Conheça alguns dos trabalhos realizados pela MGM Mármores e Granitos.</p>
+</div>
+<div class="projects-grid animated-grid">
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="Cozinha Planejada">
+<div class="project-overlay">
+<h3>Cozinha Planejada</h3>
+<p style="color:#bdbdbd;">Bancadas e revestimentos sob medida com acabamento premium.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse em uma Cozinha Planejada" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=600&q=80" alt="Área Gourmet">
+<div class="project-overlay">
+<h3>Área Gourmet</h3>
+<p style="color:#bdbdbd;">Projetos modernos para churrasqueiras e espaços integrados.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse em uma Área Gourmet" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=600&q=80" alt="Banheiro Luxo">
+<div class="project-overlay">
+<h3>Banheiro Luxo</h3>
+<p style="color:#bdbdbd;">Bancadas amplas e revestimentos de alta sofisticação executados.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse em um Banheiro Luxo" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80" alt="Escada em Mármore">
+<div class="project-overlay">
+<h3>Escada em Mármore</h3>
+<p style="color:#bdbdbd;">Escadas imponentes com cortes em meia esquadria impecáveis.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse em uma Escada em Mármore" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1620626011761-996317b69763?auto=format&fit=crop&w=600&q=80" alt="Cuba Esculpida">
+<div class="project-overlay">
+<h3>Cuba Esculpida</h3>
+<p style="color:#bdbdbd;">Design limpo com escoamento oculto e exclusivo para lavabos.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse em uma Cuba Esculpida" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80" alt="Lavabo Moderno">
+<div class="project-overlay">
+<h3>Lavabo Moderno</h3>
+<p style="color:#bdbdbd;">Projetos compactos e minimalistas focados em pedras nobres.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse em um Lavabo Moderno" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1565183997392-2f6f122e5912?auto=format&fit=crop&w=600&q=80" alt="Ilha Gourmet">
+<div class="project-overlay">
+<h3>Ilha Gourmet</h3>
+<p style="color:#bdbdbd;">Ilhas de centro estruturadas em granito e quartzo ultra resistente.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse em uma Ilha Gourmet" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Bancada Premium">
+<div class="project-overlay">
+<h3>Bancada Premium</h3>
+<p style="color:#bdbdbd;">Acabamentos polidos de alto padrão para cozinhas de luxo.</p>
+<a href="https://wa.me/5585996832015?text=Tenho interesse em uma Bancada Premium" class="btn-card">Solicitar Orçamento</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="background:#0d0d0d;">
+<div class="container">
+<div class="section-title scroll-animate">
+<h2>Nossos <span>Números</span></h2>
+</div>
+<div class="animated-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;text-align:center;">
+<div class="stone-card">
+<div class="stone-info">
+<h2 style="font-size:50px;color:#0f2dff;">500+</h2>
+<p>Projetos Entregues</p>
+</div>
+</div>
+
+<div class="stone-card">
+<div class="stone-info">
+<h2 style="font-size:50px;color:#0f2dff;">10+</h2>
+<p>Anos de Experiência</p>
+</div>
+</div>
+
+<div class="stone-card">
+<div class="stone-info">
+<h2 style="font-size:50px;color:#0f2dff;">100%</h2>
+<p>Clientes Satisfeitos</p>
+</div>
+</div>
+
+<div class="stone-card">
+<div class="stone-info">
+<h2 style="font-size:50px;color:#0f2dff;">24h</h2>
+<p>Resposta no WhatsApp</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:#050505;padding:60px 0;border-top:1px solid rgba(255,255,255,.08);">
+<div class="container scroll-animate">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;">
+<div>
+<h3 style="color:#0f2dff;margin-bottom:20px;">MGM Mármores e Granitos</h3>
+<p style="color:#bdbdbd;line-height:1.8;">Especializada em mármores, granitos, quartzos, cubas esculpidas, escadas, bancadas, cozinhas planejadas e áreas gourmet. Qualidade, acabamento impecável e compromisso com cada projeto.</p>
+</div>
+<div>
+<h3 style="color:#0f2dff;margin-bottom:20px;">Contato</h3>
+<p style="color:#bdbdbd;line-height:2;">📞 (85) 99683-2015<br>📧 contato@mgmmarmores.com.br<br>🕒 Segunda à Sexta: 08h às 17h</p>
+</div>
+<div>
+<h3 style="color:#0f2dff;margin-bottom:20px;">Endereço</h3>
+<p style="color:#bdbdbd;line-height:2;">📍 Rua Antônio Alves Ribeiro, 998<br>Jangurussu<br>Fortaleza - CE<br>CEP: 60866-380</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p style="line-height:2;color:#888;">© 2026 MGM Mármores e Granitos<br>CNPJ: 54.228.682/0001-13<br>Todos os direitos reservados.</p>
+</div>
+</footer>
+
+<a href="https://wa.me/5585996832015" class="whatsapp-float" target="_blank">💬</a>
+
+<!-- Script de Animações Intersection Observer -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.12 
+    };
+
+    const animationObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+                observer.unobserve(entry.target); 
+            }
+        });
+    }, observerOptions);
+
+    const elementsToAnimate = document.querySelectorAll('.scroll-animate, .animated-grid');
+    elementsToAnimate.forEach(el => animationObserver.observe(el));
+});
+</script>
+
+</body>
+</html>
